@@ -45,10 +45,7 @@ else:
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
-    # Include both str and bytes for unified string-like type checking,
-    # consistent with Python 2 where basestring covers both str and unicode.
-    # The encoder already handles bytes-to-text conversion internally.
-    string_types = (str, bytes)
+    string_types = (str,)
     text_types = (str,)
     integer_types = (int,)
     unichr = chr
