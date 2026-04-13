@@ -507,6 +507,8 @@ def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
                 buf = separator
             if isinstance(value, string_types):
                 yield buf + _encoder(value)
+            elif _PY3 and isinstance(value, bytes) and _encoding is not None:
+                yield buf + _encoder(value)
             elif isinstance(value, RawJSON):
                 yield buf + value.encoded_json
             elif value is None:
@@ -630,6 +632,8 @@ def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
             yield _key_separator
             if isinstance(value, string_types):
                 yield _encoder(value)
+            elif _PY3 and isinstance(value, bytes) and _encoding is not None:
+                yield _encoder(value)
             elif isinstance(value, RawJSON):
                 yield value.encoded_json
             elif value is None:
@@ -675,6 +679,8 @@ def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
 
     def _iterencode(o, _current_indent_level):
         if isinstance(o, string_types):
+            yield _encoder(o)
+        elif _PY3 and isinstance(o, bytes) and _encoding is not None:
             yield _encoder(o)
         elif isinstance(o, RawJSON):
             yield o.encoded_json

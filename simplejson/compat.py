@@ -1,10 +1,4 @@
-"""Python 2/3 compatibility shims
-
-Provides unified type aliases and utility functions for cross-version
-compatibility. In particular, ``string_types`` includes both text and
-binary string types to match Python 2's ``basestring`` semantics, while
-``text_types`` is available when only true text types are needed.
-"""
+"""Python 2/3 compatibility shims."""
 import sys
 
 def is_gil_enabled():
@@ -45,10 +39,7 @@ else:
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
-    # Include both str and bytes for unified string-like type checking,
-    # consistent with Python 2 where basestring covers both str and unicode.
-    # The encoder already handles bytes-to-text conversion internally.
-    string_types = (str, bytes)
+    string_types = (str,)
     text_types = (str,)
     integer_types = (int,)
     unichr = chr
